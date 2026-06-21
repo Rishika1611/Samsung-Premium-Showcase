@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samsung Premium Experience</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#000;
+color:white;
+overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:1000;
+backdrop-filter:blur(15px);
+background:rgba(0,0,0,0.35);
+}
+
+.logo{
+font-size:2rem;
+font-weight:800;
+letter-spacing:2px;
+}
+
+.logo span{
+color:#00d4ff;
+}
+
+nav ul{
+display:flex;
+gap:35px;
+list-style:none;
+}
+
+nav ul li a{
+text-decoration:none;
+color:white;
+font-weight:500;
+transition:.4s;
+}
+
+nav ul li a:hover{
+color:#00d4ff;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:0 10%;
+position:relative;
+overflow:hidden;
+}
+
+.hero::before{
+content:'';
+position:absolute;
+width:700px;
+height:700px;
+background:linear-gradient(45deg,#0066ff,#00d4ff);
+border-radius:50%;
+filter:blur(180px);
+opacity:.3;
+animation:float 8s infinite alternate;
+}
+
+@keyframes float{
+from{
+transform:translateY(-50px);
+}
+to{
+transform:translateY(50px);
+}
+}
+
+.hero-content{
+max-width:700px;
+z-index:2;
+}
+
+.hero-content h1{
+font-size:5rem;
+font-weight:800;
+line-height:1.1;
+margin-bottom:20px;
+}
+
+.hero-content h1 span{
+background:linear-gradient(to right,#00d4ff,#0066ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero-content p{
+font-size:1.2rem;
+color:#ccc;
+margin-bottom:30px;
+}
+
+.btn{
+display:inline-block;
+padding:15px 35px;
+background:linear-gradient(45deg,#0066ff,#00d4ff);
+border-radius:50px;
+color:white;
+text-decoration:none;
+font-weight:600;
+transition:.4s;
+}
+
+.btn:hover{
+transform:translateY(-5px);
+box-shadow:0 10px 30px rgba(0,212,255,.5);
+}
+
+.hero img{
+width:550px;
+z-index:2;
+animation:phoneFloat 4s infinite ease-in-out;
+}
+
+@keyframes phoneFloat{
+0%,100%{
+transform:translateY(0px);
+}
+50%{
+transform:translateY(-25px);
+}
+}
+
+/* SECTION */
+
+section{
+padding:100px 10%;
+}
+
+.section-title{
+text-align:center;
+font-size:3rem;
+margin-bottom:60px;
+}
+
+/* PRODUCTS */
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.card{
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.1);
+border-radius:25px;
+overflow:hidden;
+backdrop-filter:blur(10px);
+transition:.5s;
+}
+
+.card:hover{
+transform:translateY(-15px);
+box-shadow:0 15px 40px rgba(0,212,255,.3);
+}
+
+.card img{
+width:100%;
+height:250px;
+object-fit:cover;
+}
+
+.card-content{
+padding:25px;
+}
+
+.card h3{
+margin-bottom:10px;
+font-size:1.5rem;
+}
+
+.card p{
+color:#bbb;
+}
+
+/* FEATURES */
+
+.features{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.feature{
+padding:30px;
+background:rgba(255,255,255,.05);
+border-radius:25px;
+text-align:center;
+transition:.4s;
+}
+
+.feature:hover{
+background:linear-gradient(135deg,#0066ff,#00d4ff);
+transform:scale(1.05);
+}
+
+.feature h3{
+margin:20px 0;
+}
+
+/* COUNTER */
+
+.counter-section{
+display:flex;
+justify-content:space-around;
+flex-wrap:wrap;
+gap:30px;
+text-align:center;
+}
+
+.counter{
+font-size:3rem;
+font-weight:800;
+color:#00d4ff;
+}
+
+.counter-box h4{
+margin-top:10px;
+}
+
+/* PARALLAX */
+
+.parallax{
+height:500px;
+background:url('https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?q=80&w=2000') center/cover fixed;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.parallax h2{
+font-size:4rem;
+backdrop-filter:blur(10px);
+padding:20px 40px;
+border-radius:20px;
+background:rgba(0,0,0,.4);
+}
+
+/* FOOTER */
+
+footer{
+padding:40px;
+text-align:center;
+background:#050505;
+color:#888;
+}
+
+/* SCROLL ANIMATION */
+
+.hidden{
+opacity:0;
+transform:translateY(50px);
+transition:1s;
+}
+
+.show{
+opacity:1;
+transform:translateY(0);
+}
+
+@media(max-width:1000px){
+
+.hero{
+flex-direction:column;
+text-align:center;
+padding-top:120px;
+}
+
+.hero-content h1{
+font-size:3rem;
+}
+
+.hero img{
+width:90%;
+margin-top:30px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo">SAMS<span>UNG</span></div>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#products">Products</a></li>
+<li><a href="#features">Features</a></li>
+<li><a href="#stats">Stats</a></li>
+</ul>
+</nav>
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+<h1>Galaxy <span>Beyond</span> Limits</h1>
+
+<p>
+Experience the future with Samsung's most innovative
+technology, breathtaking displays, AI-powered devices,
+and premium luxury design.
+</p>
+
+<a href="#products" class="btn">Explore Now</a>
+</div>
+
+<img src="https://images.samsung.com/is/image/samsung/assets/global/galaxy-s24-ultra/kv/galaxy-s24-ultra-kv.jpg" alt="">
+</section>
+
+<section id="products">
+
+<h2 class="section-title hidden">Premium Products</h2>
+
+<div class="products">
+
+<div class="card hidden">
+<img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?q=80&w=1200">
+<div class="card-content">
+<h3>Galaxy S Ultra</h3>
+<p>Professional photography and AI-powered performance.</p>
+</div>
+</div>
+
+<div class="card hidden">
+<img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?q=80&w=1200">
+<div class="card-content">
+<h3>Galaxy Watch</h3>
+<p>Track your health with precision and elegance.</p>
+</div>
+</div>
+
+<div class="card hidden">
+<img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?q=80&w=1200">
+<div class="card-content">
+<h3>Galaxy Buds</h3>
+<p>Immersive sound engineered for perfection.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="features">
+
+<h2 class="section-title hidden">Why Samsung?</h2>
+
+<div class="features">
+
+<div class="feature hidden">
+<h3>AI Powered</h3>
+<p>Smart assistance integrated into everyday life.</p>
+</div>
+
+<div class="feature hidden">
+<h3>Nightography</h3>
+<p>Capture stunning low-light photos effortlessly.</p>
+</div>
+
+<div class="feature hidden">
+<h3>Eco Innovation</h3>
+<p>Sustainable technology for a better future.</p>
+</div>
+
+<div class="feature hidden">
+<h3>Performance</h3>
+<p>Industry-leading speed and efficiency.</p>
+</div>
+
+</div>
+
+</section>
+
+<div class="parallax">
+<h2>Innovation Starts Here</h2>
+</div>
+
+<section id="stats">
+
+<h2 class="section-title hidden">Samsung Worldwide</h2>
+
+<div class="counter-section">
+
+<div class="counter-box">
+<div class="counter" data-target="1000">0</div>
+<h4>Million Users</h4>
+</div>
+
+<div class="counter-box">
+<div class="counter" data-target="80">0</div>
+<h4>Countries</h4>
+</div>
+
+<div class="counter-box">
+<div class="counter" data-target="500">0</div>
+<h4>Innovation Awards</h4>
+</div>
+
+<div class="counter-box">
+<div class="counter" data-target="50">0</div>
+<h4>Years of Excellence</h4>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 Samsung Premium Experience | Designed with Luxury & Innovation
+</footer>
+
+<script>
+
+/* SCROLL ANIMATION */
+
+const observer = new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('show');
+}
+});
+});
+
+document.querySelectorAll('.hidden').forEach(el=>{
+observer.observe(el);
+});
+
+/* COUNTER */
+
+const counters=document.querySelectorAll('.counter');
+
+counters.forEach(counter=>{
+
+const update=()=>{
+
+const target=+counter.getAttribute('data-target');
+const count=+counter.innerText;
+
+const increment=target/100;
+
+if(count<target){
+counter.innerText=Math.ceil(count+increment);
+setTimeout(update,20);
+}
+else{
+counter.innerText=target;
+}
+};
+
+update();
+
+});
+
+window.addEventListener("scroll",()=>{
+
+document.querySelector("nav").style.background=
+window.scrollY>50
+? "rgba(0,0,0,.75)"
+: "rgba(0,0,0,.35)";
+
+});
+
+</script>
+
+</body>
+</html>
